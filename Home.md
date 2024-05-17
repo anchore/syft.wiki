@@ -1,7 +1,7 @@
 Syft is a CLI tool and a Go library for generating a Software Bill of Materials (SBOM) from container images and filesystems. It is exceptional for vulnerability detection when used with a scanner like [Grype](https://github.com/anchore/grype).
 
-* [Installation](https://github.com/anchore/syft/README.md#installation)
-* [Getting Started](https://github.com/anchore/syft/README.md#getting-started)
+* [Installation](https://github.com/anchore/syft/?tab=readme-ov-file#installation)
+* [Getting Started](https://github.com/anchore/syft/?tab=readme-ov-file#getting-started)
 * [Supported Sources](supported-sources)
 * [File Selection](file-selection)
 * [Excluding file paths](excluding-file-paths)
