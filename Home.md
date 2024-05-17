@@ -17,4 +17,5 @@ Syft is a CLI tool and a Go library for generating a Software Bill of Materials 
 * [Attestation (experimental)](attestation)
   * [Keyless Support](attestation#keyless-support)
   * [Local private key support](attestation#local-private-key-support)
+  * [Adding an SBOM to an image as an attestation using Syft](attestation#adding-an-sbom-to-an-image-as-an-attestation-using-syft)
 * [Configuration](configuration)
