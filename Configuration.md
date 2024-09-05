@@ -13,7 +13,7 @@ In other words, if `SYFT_LOG_LEVEL` is set in the environment, and `log.level` i
 
 If Syft is invoked with log level at debug or trace (`-vv` or `-vvv` or `SYFT_LOG_LEVEL=debug`), Syft prints its entire configuration at the beginning of its run.
 
-Use `syft --help` for a list of command line arguments. Use `syft config` to print a sample config file to stdout.
+Use `syft --help` for a list of command line arguments. Use `syft config` to print a sample config file to stdout. Use `syft config --load` to print the current config to stdout.
 
 ## Environment variables
 
@@ -38,7 +38,7 @@ The following paths are searched, in order, for a syft config file. The first fi
 
 ## List of configurable values
 
-You can reproduce the sample file by running `syft config`
+You can print a sample config file by running `syft config`. You can print the current config by running `syft config --load`.
 
 Configuration options (example values are the default):
 
