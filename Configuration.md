@@ -2,12 +2,14 @@
 
 ## Ways to specify values
 
-Syft resolves configurable values by checking, in this order:
+For each configurable value, Syft checks the following places in order, taking the first value that is found:
 
 1. Arguments passed on the command line
 2. Environment variables
 3. The configuration file (see below for which file is chosen)
 4. The default value
+
+In other words, if `SYFT_LOG_LEVEL` is set in the environment, and `log.level` is set in the config file, and `-vvv` is passed, the log level will be `trace` because `-vvv` took precedence over the environment variable and the config file value.
 
 If Syft is invoked with log level at debug or trace (`-vv` or `-vvv` or `SYFT_LOG_LEVEL=debug`), Syft prints its entire configuration at the beginning of its run.
 
