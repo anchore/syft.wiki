@@ -1,11 +1,42 @@
 # Configuration
 
-Configuration search paths:
+## Ways to specify values
 
-- `.syft.yaml`
-- `.syft/config.yaml`
-- `~/.syft.yaml`
-- `<XDG_CONFIG_HOME>/syft/config.yaml`
+Syft resolves configurable values by checking, in this order:
+
+1. Arguments passed on the command line
+2. Environment variables
+3. The configuration file (see below for which file is chosen)
+4. The default value
+
+If Syft is invoked with log level at debug or trace (`-vv` or `-vvv` or `SYFT_LOG_LEVEL=debug`), Syft prints its entire configuration at the beginning of its run.
+
+Use `syft --help` for a list of command line arguments. Use `syft config` to print a sample config file to stdout.
+
+## Environment variables
+
+The environment variable checked is determined by the nesting path in the configuration file. For example, Syft lets you specify whether JSON output should be pretty (include indents and line breaks) via the following config file snippet:
+
+``` yaml
+format:
+  json:
+    pretty: true
+```
+
+The path from the document root to the value is `format->json->pretty`, so the environment variable that sets this value `SYFT_FORMAT_JSON_PRETTY`. See below a complete sample config file with environment variables noted.
+
+## Config File
+
+The following paths are searched, in order, for a syft config file. The first file that exists is used entirely; no merging of config files is done at this time:
+
+1. `.syft.yaml`
+2. `.syft/config.yaml`
+3. `~/.syft.yaml`
+4. `<XDG_CONFIG_HOME>/syft/config.yaml`
+
+## List of configurable values
+
+You can reproduce the sample file by running `syft config`
 
 Configuration options (example values are the default):
 
