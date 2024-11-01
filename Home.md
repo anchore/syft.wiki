@@ -11,6 +11,7 @@ Syft is a CLI tool and a Go library for generating a Software Bill of Materials 
   * [Examples](package-cataloger-selection#examples)
 * [Using templates](using-templates)
 * [Multiple outputs](multiple-outputs)
+* [Format conversion](format-conversion)
 * [Private Registry Authentication](private-registry-authentication)
   * [Local Docker Credentials](private-registry-authentication#local-docker)
   * [Docker Credentials in Kubernetes](private-registry-authentication#docker-credentials-in-kubernetes)
