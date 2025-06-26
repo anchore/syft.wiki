@@ -32,3 +32,52 @@ If a source is not provided and Syft identifies the input as a potential image r
 the Docker, Podman, and Containerd daemons followed by direct registry access, in that order.
 
 This default behavior can be overridden with the `default-image-pull-source` configuration option (See [Configuration](configuration) for more details).
+
+## How Syft processes different sources
+
+If you're using Syft to scan a large set of images, then how the image reaches syft will save you time or bandwidth depending on the option selected:
+
+**`syft myimage:latest` (Docker daemon, image not in docker)**
+
+1. Docker inspect (check if image exists locally)
+2. Docker pull (download image from registry)
+3. Docker inspect (verify pulled image)
+4. Docker save (daemon creates a bespoke tar-of-tars format)
+5. Stereoscope opens the tar and decompresses each layer (cached to disk)
+
+**`syft myimage:latest` (Docker daemon, image already in docker)**
+
+1. Docker inspect (image found locally)
+2. Docker save (daemon creates a bespoke tar-of-tars format)
+3. Stereoscope opens the tar and decompresses each layer (cached to disk)
+
+**`syft --from registry myimage:latest` (direct registry access)**
+
+1. Pull manifest and config from registry
+2. Stereoscope pulls each compressed layer tar directly as needed (cached to disk)
+
+**`syft ./image.tar` (pre-saved tar file)**
+
+1. Stereoscope opens the tar and decompresses each layer (cached to disk)
+
+## Performance Recommendations
+
+**For one-time scans of large images**
+
+Use `syft --from registry myimage:latest` to bypass Docker daemon overhead. This avoids the daemon's tar preparation step, which can be slow for large images.
+
+**For multiple scans of the same image**
+
+To eliminate repeated Docker daemon operations:
+
+- Pre-save the image: `docker image save -o image.tar myimage:latest`
+- Then scan the tar: `syft ./image.tar`
+
+**Alternative preparation methods**
+
+Syft also supports OCI archives and directories created with tools like `skopeo`:
+
+```bash
+skopeo copy docker://myimage:latest oci:./my-image
+syft ./my-image
+```
